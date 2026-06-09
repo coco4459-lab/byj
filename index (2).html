@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포트폴리오 | PORTFOLIO Architectural Studio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        jdme: {
+                            bg: '#0F1011',      // Deep Matte Graphite
+                            card: '#161719',    // Concrete Plywood Block
+                            border: '#2C2E30',  // Dark Steel Frame
+                            orange: '#FF5C00',  // Safety Orange Accent
+                            lightorange: '#FFECE4',
+                            gray: '#8C9094',    // Drafting Pencil Gray
+                            light: '#F5F5F7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'Noto Sans KR', 'sans-serif'],
+                        mono: ['Courier New', 'Courier', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif;
+            background-color: #0F1011;
+        }
+        /* Custom Drafting Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F1011;
+            border-left: 1px solid #2C2E30;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF5C00;
+            border: 2px solid #0F1011;
+        }
+        /* Technical Drafting Blueprint Pattern Background */
+        .drafting-grid {
+            background-size: 30px 30px;
+            background-image: linear-gradient(to right, rgba(255, 92, 0, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 92, 0, 0.05) 1px, transparent 1px);
+        }
+        /* Industrial Blueprint Dots Pattern */
+        .dots-grid {
+            background-size: 20px 20px;
+            background-image: radial-gradient(circle, rgba(140, 144, 148, 0.15) 1px, transparent 1px);
+        }
+        /* Border Intersection Marker + */
+        .intersection-marker::before {
+            content: '+';
+            position: absolute;
+            color: #FF5C00;
+            font-family: monospace;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="text-jdme-light min-h-screen selection:bg-jdme-orange selection:text-jdme-bg overflow-x-hidden dots-grid">
+
+    <!-- Brand Header -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-jdme-bg/90 backdrop-blur-md border-b border-jdme-border">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between relative">
+            <!-- Left Grid Intersection Decoration -->
+            <div class="absolute bottom-[-9px] left-4 text-jdme-orange font-mono text-lg z-10 select-none">+</div>
+            <div class="absolute bottom-[-9px] right-4 text-jdme-orange font-mono text-lg z-10 select-none">+</div>
+
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="relative w-9 h-9 bg-jdme-orange text-jdme-bg flex items-center justify-center font-bold text-lg font-mono tracking-tighter">
+                    포
+                    <div class="absolute -bottom-1 -right-1 w-2 h-2 bg-jdme-light border border-jdme-orange"></div>
+                </div>
+                <div>
+                    <span class="font-extrabold tracking-tight text-xl block text-white">포트폴리오 <span class="text-jdme-orange font-light">| PORTFOLIO</span></span>
+                    <span class="text-[9px] text-jdme-gray uppercase tracking-[0.3em] block -mt-1 font-mono">Architectural Studio & Lab</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Grid-look Menu -->
+            <nav class="hidden md:flex items-center space-x-1 font-mono text-xs uppercase tracking-wider h-full">
+                <a href="#about" class="px-5 py-3 border border-transparent hover:border-jdme-border hover:text-jdme-orange transition-all duration-200">01_설계태도</a>
+                <a href="#blueprint" class="px-5 py-3 border border-transparent hover:border-jdme-border hover:text-jdme-orange transition-all duration-200">02_도면실험</a>
+                <a href="#portfolio" class="px-5 py-3 border border-transparent hover:border-jdme-border hover:text-jdme-orange transition-all duration-200">03_완공기록</a>
+                <a href="#process" class="px-5 py-3 border border-transparent hover:border-jdme-border hover:text-jdme-orange transition-all duration-200">04_기획과정</a>
+                <a href="#contact" class="ml-4 px-5 py-2.5 bg-jdme-orange text-jdme-bg font-bold font-sans tracking-wide hover:bg-white hover:text-jdme-bg transition-all duration-200 uppercase text-xs">
+                    [프로젝트 의뢰]
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Switcher -->
+            <button id="mobile-menu-btn" class="md:hidden text-jdme-light hover:text-jdme-orange focus:outline-none" aria-label="메뉴 열기">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Slider -->
+    <div id="mobile-menu" class="fixed inset-y-0 right-0 w-full max-w-xs bg-jdme-bg/98 backdrop-blur-xl border-l border-jdme-border z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col justify-between p-8">
+        <div>
+            <div class="flex justify-between items-center mb-12">
+                <span class="text-jdme-orange font-bold text-sm tracking-widest font-mono">[ NAVIGATION MENU ]</span>
+                <button id="mobile-close-btn" class="text-jdme-light hover:text-jdme-orange">
+                    <i class="fa-solid fa-xmark text-2xl"></i>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-6 text-lg font-bold tracking-tight">
+                <a href="#about" class="mobile-nav-link text-white hover:text-jdme-orange transition-colors">01. 설계 태도</a>
+                <a href="#blueprint" class="mobile-nav-link text-white hover:text-jdme-orange transition-colors">02. 평면도 감정실험</a>
+                <a href="#portfolio" class="mobile-nav-link text-white hover:text-jdme-orange transition-colors">03. 대표 포트폴리오</a>
+                <a href="#process" class="mobile-nav-link text-white hover:text-jdme-orange transition-colors">04. 설계 시퀀스</a>
+                <a href="#contact" class="mobile-nav-link text-jdme-orange hover:text-white transition-colors">05. 프로젝트 제안 및 의뢰</a>
+            </nav>
+        </div>
+        <div class="border-t border-jdme-border pt-8 text-xs font-mono text-jdme-gray">
+            <p class="mb-2">© 2026 PORTFOLIO Lab</p>
+            <p class="text-jdme-orange">"건축의 경계에 서서"</p>
+        </div>
+    </div>
+
+    <!-- Hero Section with Industrial Blueprint Aesthetics -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden border-b border-jdme-border drafting-grid">
+        <!-- Floating coordinate stamps -->
+        <div class="absolute top-24 left-6 text-[10px] font-mono text-jdme-gray/40 select-none">LAT: 37.5665° N / LON: 126.9780° E</div>
+        <div class="absolute bottom-12 right-6 text-[10px] font-mono text-jdme-gray/40 select-none">SCALE: 1:25 / SECTION: A-A'</div>
+
+        <!-- Intersection Markers -->
+        <div class="absolute top-24 left-4 text-jdme-orange font-mono select-none">+</div>
+        <div class="absolute top-24 right-4 text-jdme-orange font-mono select-none">+</div>
+        <div class="absolute bottom-12 left-4 text-jdme-orange font-mono select-none">+</div>
+        
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-20 py-16">
+            
+            <!-- Hero Left Text: Sharp Manifesto of Portfolio -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center space-x-2 bg-jdme-orange/10 border border-jdme-orange/30 px-3 py-1 rounded-sm">
+                    <span class="w-1.5 h-1.5 bg-jdme-orange animate-ping"></span>
+                    <span class="text-[10px] font-mono text-jdme-orange uppercase tracking-widest font-semibold">Architectural Portfolio Unit</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-6xl font-black leading-tight tracking-tighter text-white">
+                    건축의 경계에서 도모하는<br>
+                    <span class="text-jdme-orange block mt-2 underline decoration-jdme-border underline-offset-8">날카롭고 발칙한 생각</span>
+                </h1>
+                
+                <p class="text-jdme-gray text-sm sm:text-base leading-relaxed max-w-xl font-medium">
+                    "포트폴리오"는 단지 완성된 조형의 결과가 아닌, 삶이 전개될 다채로운 배경을 기획하고 연구해 온 일련의 모의(謀議) 과정입니다. 우리는 단순히 정형화된 형태를 답습하기를 거부하며, 길들여지지 않은 주관적인 시선으로 일상의 공간을 재정의합니다.
+                </p>
+
+                <!-- Core indices -->
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-jdme-border max-w-lg font-mono">
+                    <div class="bg-jdme-card/50 border border-jdme-border p-3 rounded-sm relative">
+                        <span class="text-xl font-bold text-white block text-jdme-orange">11+</span>
+                        <span class="text-[9px] text-jdme-gray tracking-wider uppercase">기획 전시/프로젝트</span>
+                    </div>
+                    <div class="bg-jdme-card/50 border border-jdme-border p-3 rounded-sm">
+                        <span class="text-xl font-bold text-white block">4.2K</span>
+                        <span class="text-[9px] text-jdme-gray tracking-wider uppercase">소통 아카이브</span>
+                    </div>
+                    <div class="bg-jdme-card/50 border border-jdme-border p-3 rounded-sm">
+                        <span class="text-xl font-bold text-white block">0.0m</span>
+                        <span class="text-[9px] text-jdme-gray tracking-wider uppercase">건축과 비건축의 틈</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-4 font-mono text-xs">
+                    <a href="#portfolio" class="px-6 py-4 bg-jdme-orange text-jdme-bg font-bold hover:bg-white transition-all duration-300 rounded-sm text-center">
+                        [ VIEW PORTFOLIO_완공작/프로젝트 ]
+                    </a>
+                    <a href="#contact" class="px-6 py-4 border border-jdme-border hover:border-jdme-orange text-jdme-light hover:text-jdme-orange transition-all duration-300 rounded-sm text-center">
+                        [ REQUEST PROJECT_설계의뢰 ]
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Right: Industrial Drafting Wireframe & Rulers -->
+            <div class="lg:col-span-5 flex justify-center items-center">
+                <div class="relative w-full max-w-[420px] aspect-square border-2 border-jdme-border p-6 bg-jdme-card/40 backdrop-blur-sm overflow-hidden group">
+                    <!-- Rotating Blueprint grid circles mock -->
+                    <div class="absolute inset-0 opacity-15 drafting-grid"></div>
+                    
+                    <!-- Dynamic Interactive Structural compass-grid lines -->
+                    <svg class="w-full h-full text-jdme-gray/30 group-hover:text-jdme-orange/30 transition-colors duration-500" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.3">
+                        <rect x="15" y="15" width="70" height="70" stroke-dasharray="3,1" />
+                        <line x1="50" y1="0" x2="50" y2="100" stroke-dasharray="2,2"/>
+                        <line x1="0" y1="50" x2="100" y2="50" stroke-dasharray="2,2"/>
+                        <!-- Industrial bold brackets -->
+                        <polygon points="15,20 15,15 20,15" stroke="#FF5C00" stroke-width="1.5" fill="none"/>
+                        <polygon points="85,20 85,15 80,15" stroke="#FF5C00" stroke-width="1.5" fill="none"/>
+                        <polygon points="15,80 15,85 20,85" stroke="#FF5C00" stroke-width="1.5" fill="none"/>
+                        <polygon points="85,80 85,85 80,85" stroke="#FF5C00" stroke-width="1.5" fill="none"/>
+                        <!-- Mathematical Spiral curve -->
+                        <path d="M 50,50 L 80,50 A 30,30 0 0,0 60,20 L 50,50" class="stroke-jdme-orange" stroke-width="0.6" />
+                        <circle cx="50" cy="50" r="2" fill="#FF5C00" />
+                    </svg>
+                    
+                    <!-- Technical Dimension indicators -->
+                    <div class="absolute top-2 right-2 text-[8px] font-mono text-jdme-gray/60 uppercase">DRAFT_ID: PORTFOLIO-2026-H1</div>
+                    <div class="absolute bottom-2 left-2 text-[8px] font-mono text-jdme-orange">AXIS: PRIMARY SHARP</div>
+                    
+                    <!-- Overlay stamp -->
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-jdme-bg/90 border border-jdme-orange px-4 py-2 font-mono text-[10px] tracking-widest text-white text-center select-none shadow-lg">
+                        PORTFOLIO DESIGN LAB
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Attitude / Philosophy Section -->
+    <section id="about" class="py-24 border-b border-jdme-border relative bg-jdme-card/20">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-4">
+                <div>
+                    <span class="text-jdme-orange font-mono text-xs uppercase tracking-widest block mb-2">// 01_ATTITUDE & BIOGRAPHY</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">포트폴리오가 견지하는 실천적 태도</h2>
+                </div>
+                <div class="w-16 h-1 bg-jdme-orange mt-2 md:mt-0"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left: 4 pillars of rebellious spatial actions -->
+                <div class="lg:col-span-7 space-y-6">
+                    <h3 class="text-lg sm:text-xl font-bold leading-relaxed text-white">
+                        "우리는 세련된 양식을 소비하는 일방향의 설계자가 아닙니다. 도시의 숨겨진 간극을 탐구하고, 구조와 소셜 생태계가 교차하는 유연한 대안 평면을 직조합니다."
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                        <div class="border-t border-jdme-orange pt-4 relative">
+                            <span class="text-xs font-mono text-jdme-orange block mb-1">01. 길들여지지 않은 시선</span>
+                            <h4 class="font-bold text-white mb-2 text-sm uppercase">Untamed Eye</h4>
+                            <p class="text-jdme-gray text-xs leading-relaxed">
+                                관성화된 상업 설계 공식을 넘어서서, 작은 일상의 디테일과 가구 배치에 따라 변조되는 공간 심리에 조차된 레이아웃을 연구합니다.
+                            </p>
+                        </div>
+                        <div class="border-t border-jdme-orange pt-4">
+                            <span class="text-xs font-mono text-jdme-orange block mb-1">02. 소통과 틈의 실험</span>
+                            <h4 class="font-bold text-white mb-2 text-sm uppercase">Mind the Gaps</h4>
+                            <p class="text-jdme-gray text-xs leading-relaxed">
+                                건축이 지닌 다중적인 경계를 가로질러 출판, 굿즈, 공간 포럼 등을 폭넓게 기획하여 대중과 건축가가 대등하게 소통할 수 있는 틈을 엽니다.
+                            </p>
+                        </div>
+                        <div class="border-t border-jdme-orange pt-4">
+                            <span class="text-xs font-mono text-jdme-orange block mb-1">03. 천연 물성의 날것</span>
+                            <h4 class="font-bold text-white mb-2 text-sm uppercase">Raw Fabric</h4>
+                            <p class="text-jdme-gray text-xs leading-relaxed">
+                                마감으로 숨겨진 골조의 본질을 존중합니다. 노출 구조, 거친 플라이우드, 가공되지 않은 아연 도금 강판 등이 자아내는 자연스러운 긴장을 탐색합니다.
+                            </p>
+                        </div>
+                        <div class="border-t border-jdme-orange pt-4">
+                            <span class="text-xs font-mono text-jdme-orange block mb-1">04. 대지의 심도 깊은 서사</span>
+                            <h4 class="font-bold text-white mb-2 text-sm uppercase">Social Footprints</h4>
+                            <p class="text-jdme-gray text-xs leading-relaxed">
+                                땅의 물리적 한계보다 해당 장소가 탄생할 수밖에 없었던 사회적 맥락과 거주민의 일상 이야기를 고해상도로 포착하고 도면에 매핑합니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Portfolio Core Studio Spec Card -->
+                <div class="lg:col-span-5 bg-jdme-card border border-jdme-border p-8 rounded-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 border-t-2 border-r-2 border-jdme-orange/20 pointer-events-none"></div>
+                    
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-12 h-12 bg-jdme-orange flex items-center justify-center text-jdme-bg text-xl font-black">
+                            포
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-black text-white">포트폴리오 스튜디오</h4>
+                            <span class="text-xs text-jdme-orange font-mono">PORTFOLIO Team / Lab</span>
+                        </div>
+                    </div>
+
+                    <p class="text-jdme-gray text-xs leading-relaxed mb-6">
+                        우리는 규격화된 도면의 경계를 허물고 대지의 가능성을 발굴합니다. 2024년 주택 유형 기획 전시를 기점으로 일상적인 공간 경험에서 무의식적으로 누락되었던 정취들을 포착하는 프로젝트들과 연구 도록을 발행하는 등 깊이 있고 발칙한 작업을 도모하고 있습니다.
+                    </p>
+
+                    <div class="space-y-3 pt-6 border-t border-jdme-border text-[11px] font-mono">
+                        <div class="flex justify-between items-center">
+                            <span class="text-jdme-gray">활동 시점</span>
+                            <span class="text-white">2023 - PRESENT ACTIVE</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-jdme-gray">주요 기획</span>
+                            <span class="text-white">도시형 다층 주거 실험, 평면도 속 &lt;편함&gt;</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-jdme-gray">본부 위치</span>
+                            <span class="text-jdme-orange font-semibold">서울 성동구 크리에이티브 아카이브</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-jdme-gray">제안 및 제휴</span>
+                            <span class="text-white">portfolio@architect.com</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Blueprint Experiment Section -->
+    <section id="blueprint" class="py-24 border-b border-jdme-border relative drafting-grid">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-jdme-orange font-mono text-xs uppercase tracking-widest block mb-2">// 02_BLUEPRINT RESEARCH</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">평면도 실험: 공간 속 숨겨진 ‘편함과 정취’</h2>
+                <p class="text-jdme-gray text-xs mt-3 leading-relaxed">
+                    도면의 사선과 직선 기저에 숨겨진 입주자의 심리 지형도를 매핑해 봅니다. 가구 배치를 뛰어넘어 공간 구조가 거주자의 감정 크기에 미치는 주관적 변화를 도면에 시각화했습니다. 도면 영역을 터치 및 호버해 보세요.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Blueprint Vector SVG (Reversed Blueprint aesthetics - Dark style) -->
+                <div class="lg:col-span-7 bg-jdme-card border-2 border-jdme-border p-6 relative overflow-hidden">
+                    <div class="absolute top-2 left-4 text-[9px] font-mono text-jdme-orange uppercase tracking-wider">
+                        RESEARCH DRAWING NO. 24B-02 // SCALE 1:40
+                    </div>
+                    
+                    <!-- Dynamic Interactive Blueprints -->
+                    <svg id="blueprint-svg" class="w-full h-auto text-jdme-gray/30" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Blueprint Outer Grid Outline -->
+                        <rect x="15" y="15" width="370" height="270" stroke="#FF5C00" stroke-width="1" stroke-dasharray="2,2"/>
+                        
+                        <!-- My Room Area (Narrow/Anger zone) -->
+                        <g class="cursor-pointer group/living" data-room="myroom">
+                            <rect x="30" y="30" width="160" height="110" fill="rgba(255, 92, 0, 0.02)" class="group-hover/living:fill-jdme-orange/15 transition-all duration-300" stroke="#FF5C00" stroke-width="1" />
+                            <!-- Distorted inner boundaries mock -->
+                            <path d="M 40,40 L 180,45 L 170,130 L 35,120 Z" class="stroke-jdme-orange/40" stroke-dasharray="1 1" />
+                            <text x="110" y="85" class="fill-white font-bold group-hover/living:fill-jdme-orange transition-colors duration-300 font-mono text-[9px]" text-anchor="middle">[ MY ROOM: ANGER ZONE ]</text>
+                        </g>
+
+                        <!-- Alley / Bench Area (Cat's sight) -->
+                        <g class="cursor-pointer group/bed" data-room="bench">
+                            <rect x="200" y="30" width="170" height="110" fill="rgba(255, 92, 0, 0.02)" class="group-hover/bed:fill-jdme-orange/15 transition-all duration-300" stroke="#FF5C00" stroke-width="1" />
+                            <!-- Small circle for benchmark tree -->
+                            <circle cx="285" cy="85" r="15" stroke="#FF5C00" stroke-dasharray="2 2" stroke-width="0.8"/>
+                            <circle cx="285" cy="85" r="2" fill="#FF5C00" />
+                            <text x="285" y="115" class="fill-white font-bold group-hover/bed:fill-jdme-orange transition-colors duration-300 font-mono text-[9px]" text-anchor="middle">[ CAT'S BENCH & TREES ]</text>
+                        </g>
+
+                        <!-- Glass Door Area (No exit) -->
+                        <g class="cursor-pointer group/court" data-room="glassdoor">
+                            <rect x="30" y="150" width="160" height="120" fill="rgba(255, 92, 0, 0.02)" class="group-hover/court:fill-jdme-orange/15 transition-all duration-300" stroke="#FF5C00" stroke-width="1" />
+                            <!-- Rotating door swing arc -->
+                            <path d="M 110,210 A 30,30 0 0,1 140,240" stroke="#FF5C00" stroke-width="0.8" />
+                            <line x1="110" y1="210" x2="110" y2="240" stroke="#FF5C00" stroke-width="1.2" />
+                            <text x="110" y="195" class="fill-white font-bold group-hover/court:fill-jdme-orange transition-colors duration-300 font-mono text-[9px]" text-anchor="middle">[ THE SWING GLASS DOOR ]</text>
+                        </g>
+
+                        <!-- Open Forum Common Area -->
+                        <g class="cursor-pointer group/kitchen" data-room="common">
+                            <rect x="200" y="150" width="170" height="120" fill="rgba(255, 92, 0, 0.02)" class="group-hover/kitchen:fill-jdme-orange/15 transition-all duration-300" stroke="#FF5C00" stroke-width="1" />
+                            <!-- Parallel lines indicating stairs/distance -->
+                            <line x1="220" y1="180" x2="350" y2="180" stroke="#FF5C00" stroke-width="0.5" stroke-dasharray="1 1" />
+                            <line x1="220" y1="190" x2="350" y2="190" stroke="#FF5C00" stroke-width="0.5" stroke-dasharray="1 1" />
+                            <line x1="220" y1="200" x2="350" y2="200" stroke="#FF5C00" stroke-width="0.5" stroke-dasharray="1 1" />
+                            <text x="285" y="225" class="fill-white font-bold group-hover/kitchen:fill-jdme-orange transition-colors duration-300 font-mono text-[9px]" text-anchor="middle">[ THE DISTANT CO-LIVING ]</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Interactive Spec Details Sidebar (Industrial Craft Layout) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="p-8 bg-jdme-card border-l-4 border-jdme-orange text-jdme-light relative">
+                        <!-- Corner Cross -->
+                        <div class="absolute top-2 right-2 text-jdme-orange/30 font-mono text-xs select-none">+</div>
+                        
+                        <div class="flex items-center space-x-2 text-xs font-mono text-jdme-orange uppercase tracking-wider mb-4">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                            <span id="room-tag">EXPERIMENT 01 // MY ROOM</span>
+                        </div>
+                        <h3 id="room-title" class="text-2xl font-black text-white mb-4 tracking-tight">지진이 일어나는 나의 분노 방</h3>
+                        <p id="room-desc" class="text-jdme-gray text-xs leading-relaxed mb-6">
+                            "싸우고 집에 돌아온 밤, 내 작은 방의 양측 벽면들은 나보다 먼저 화를 낸다. 잔뜩 오므라들다가 다시 눅눅하게 굳어버린다." 일상속 좁은 공간이 개인의 감정과 호흡에 즉각 반응하여 지진 상태를 구성하는 심리적 밀실 설계입니다.
+                        </p>
+                        
+                        <!-- Core Spec table with high-contrast label -->
+                        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-jdme-border font-mono text-xs">
+                            <div>
+                                <span class="text-jdme-gray uppercase text-[9px] tracking-wider block">감정 지수 & 깊이</span>
+                                <span id="room-spec-area" class="text-white font-bold">HUMIDITY 80% / REBELLION</span>
+                            </div>
+                            <div>
+                                <span class="text-jdme-gray uppercase text-[9px] tracking-wider block">주요 관찰 물성</span>
+                                <span id="room-spec-material" class="text-jdme-orange font-bold">오므라드는 한지, 눅눅한 밀도</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-jdme-gray leading-relaxed font-mono italic">
+                        * 해당 도면 연구는 포트폴리오 2026 전시 《평면도 속 편함》 중 발췌되었습니다. 각 구획의 상자들을 터치하여 감정 공간 연구 노트를 교차 검독해 보세요.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Custom Collective Portfolio Section -->
+    <section id="portfolio" class="py-24 border-b border-jdme-border bg-jdme-bg">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6 relative">
+                <div>
+                    <span class="text-jdme-orange font-mono text-xs uppercase tracking-widest block mb-2">// 03_PORTFOLIO ARCHIVES</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">포트폴리오 설계 및 완공 대표작</h2>
+                </div>
+
+                <!-- Filters for project types -->
+                <div class="flex flex-wrap gap-2 font-mono text-[10px] tracking-widest uppercase">
+                    <button class="portfolio-filter-btn px-4 py-2 bg-jdme-orange text-jdme-bg font-bold transition-all duration-200" data-filter="all">[ SHOW ALL ]</button>
+                    <button class="portfolio-filter-btn px-4 py-2 border border-jdme-border text-jdme-gray hover:text-jdme-orange hover:border-jdme-orange transition-all duration-200" data-filter="exhibition">[ 01_EXHIBITION ]</button>
+                    <button class="portfolio-filter-btn px-4 py-2 border border-jdme-border text-jdme-gray hover:text-jdme-orange hover:border-jdme-orange transition-all duration-200" data-filter="space">[ 02_SPACE PLAN ]</button>
+                    <button class="portfolio-filter-btn px-4 py-2 border border-jdme-border text-jdme-gray hover:text-jdme-orange hover:border-jdme-orange transition-all duration-200" data-filter="research">[ 03_ARCH-KIT ]</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1 (Exhibition) -->
+                <div class="portfolio-item bg-jdme-card border border-jdme-border overflow-hidden group hover:border-jdme-orange transition-all duration-300 flex flex-col" data-category="exhibition">
+                    <div class="relative overflow-hidden aspect-[4/3] bg-jdme-bg flex items-center justify-center p-6 border-b border-jdme-border">
+                        <!-- Custom vector sketch -->
+                        <svg class="w-full h-full text-jdme-gray/20 group-hover:text-jdme-orange/35 transition-all duration-500" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="0.8">
+                            <rect x="15" y="15" width="70" height="50"/>
+                            <path d="M 15,40 L 45,25 L 85,55 M 15,60 L 85,60" />
+                            <circle cx="45" cy="25" r="4" fill="currentColor"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-jdme-bg/85 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                            <span class="px-4 py-2 border border-jdme-orange text-jdme-orange font-mono text-xs font-bold">[ STUDY REPORT_자세히 보기 ]</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-[9px] font-mono text-jdme-orange uppercase tracking-widest block">EXHIBITION / ARCHIVE</span>
+                            <h3 class="text-xl font-extrabold text-white mt-1 group-hover:text-jdme-orange transition-colors">도시형 다층 주거 실험 (Seoul my.zip)</h3>
+                            <p class="text-jdme-gray text-xs mt-3 leading-relaxed">성수동 도만사(DOMANSA)에서 이뤄진 청년 작가 연계 도시 리크리에이션 전시. 우리가 포착한 날카롭고 발칙한 도시 지도를 흑백과 가공되지 않은 이미지로 아카이빙합니다.</p>
+                        </div>
+                        <button onclick="openProjectModal('zip')" class="text-xs font-mono text-jdme-orange hover:text-white font-bold flex items-center space-x-2 mt-6 justify-end">
+                            <span>[ DETAILS ]</span>
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 (Space) -->
+                <div class="portfolio-item bg-jdme-card border border-jdme-border overflow-hidden group hover:border-jdme-orange transition-all duration-300 flex flex-col" data-category="space">
+                    <div class="relative overflow-hidden aspect-[4/3] bg-jdme-bg flex items-center justify-center p-6 border-b border-jdme-border">
+                        <svg class="w-full h-full text-jdme-gray/20 group-hover:text-jdme-orange/35 transition-all duration-500" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="0.8">
+                            <rect x="25" y="20" width="50" height="40" stroke-width="1.2"/>
+                            <line x1="25" y1="35" x2="75" y2="35"/>
+                            <line x1="25" y1="45" x2="75" y2="45"/>
+                            <line x1="50" y1="20" x2="50" y2="60" stroke-dasharray="1 1"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-jdme-bg/85 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                            <span class="px-4 py-2 border border-jdme-orange text-jdme-orange font-mono text-xs font-bold">[ STUDY REPORT_자세히 보기 ]</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-[9px] font-mono text-jdme-orange uppercase tracking-widest block">SPACE PLAN / INTERIOR</span>
+                            <h3 class="text-xl font-extrabold text-white mt-1 group-hover:text-jdme-orange transition-colors">공동의 판 대청 공작소 (The Common Deck)</h3>
+                            <p class="text-jdme-gray text-xs mt-3 leading-relaxed">한옥의 넓은 대청마루에서 착안하여 내부 거실 한가운데를 비우고, 가변형 슬라이딩 원목 패널로 다채로운 소셜 워크숍이 가능하도록 직조한 협업형 주거공간입니다.</p>
+                        </div>
+                        <button onclick="openProjectModal('deck')" class="text-xs font-mono text-jdme-orange hover:text-white font-bold flex items-center space-x-2 mt-6 justify-end">
+                            <span>[ DETAILS ]</span>
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3 (Research/Goods) -->
+                <div class="portfolio-item bg-jdme-card border border-jdme-border overflow-hidden group hover:border-jdme-orange transition-all duration-300 flex flex-col" data-category="research">
+                    <div class="relative overflow-hidden aspect-[4/3] bg-jdme-bg flex items-center justify-center p-6 border-b border-jdme-border">
+                        <svg class="w-full h-full text-jdme-gray/20 group-hover:text-jdme-orange/35 transition-all duration-500" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="0.8">
+                            <rect x="30" y="15" width="40" height="50" />
+                            <line x1="30" y1="30" x2="70" y2="30"/>
+                            <line x1="30" y1="45" x2="70" y2="45"/>
+                            <polygon points="50,15 50,65" stroke-dasharray="1 1"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-jdme-bg/85 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                            <span class="px-4 py-2 border border-jdme-orange text-jdme-orange font-mono text-xs font-bold">[ STUDY REPORT_자세히 보기 ]</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-[9px] font-mono text-jdme-orange uppercase tracking-widest block">ARCH-KIT / GOODS & BOOKS</span>
+                            <h3 class="text-xl font-extrabold text-white mt-1 group-hover:text-jdme-orange transition-colors">Arch-Kit 데스크 에디션 (2025)</h3>
+                            <p class="text-jdme-gray text-xs mt-3 leading-relaxed">건축가가 매일 사용하는 카펜터 연필, 전용 문진, 도면 모양자 키링 및 전시 도록으로 묶인 포트폴리오 시그니처 크리에이티브 키트입니다.</p>
+                        </div>
+                        <button onclick="openProjectModal('archkit')" class="text-xs font-mono text-jdme-orange hover:text-white font-bold flex items-center space-x-2 mt-6 justify-end">
+                            <span>[ DETAILS ]</span>
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4 (Exhibition) -->
+                <div class="portfolio-item bg-jdme-card border border-jdme-border overflow-hidden group hover:border-jdme-orange transition-all duration-300 flex flex-col" data-category="exhibition">
+                    <div class="relative overflow-hidden aspect-[4/3] bg-jdme-bg flex items-center justify-center p-6 border-b border-jdme-border">
+                        <svg class="w-full h-full text-jdme-gray/20 group-hover:text-jdme-orange/35 transition-all duration-500" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="0.8">
+                            <path d="M 15,65 Q 45,15 85,65" stroke-width="1.2" />
+                            <line x1="15" y1="65" x2="85" y2="65" />
+                        </svg>
+                        <div class="absolute inset-0 bg-jdme-bg/85 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                            <span class="px-4 py-2 border border-jdme-orange text-jdme-orange font-mono text-xs font-bold">[ STUDY REPORT_자세히 보기 ]</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-[9px] font-mono text-jdme-orange uppercase tracking-widest block">EXHIBITION / EMOTION</span>
+                            <h3 class="text-xl font-extrabold text-white mt-1 group-hover:text-jdme-orange transition-colors">건축이 놓친, 평면도 속 "편함"</h3>
+                            <p class="text-jdme-gray text-xs mt-3 leading-relaxed">양방향 유리문, 돌덩이처럼 단단해 보이는 푹신한 방석 등 편함의 모호함을 폭로하고 경험적 경계를 부수는 참여형 실험 전시회입니다.</p>
+                        </div>
+                        <button onclick="openProjectModal('pyeonham')" class="text-xs font-mono text-jdme-orange hover:text-white font-bold flex items-center space-x-2 mt-6 justify-end">
+                            <span>[ DETAILS ]</span>
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 5 (Space) -->
+                <div class="portfolio-item bg-jdme-card border border-jdme-border overflow-hidden group hover:border-jdme-orange transition-all duration-300 flex flex-col" data-category="space">
+                    <div class="relative overflow-hidden aspect-[4/3] bg-jdme-bg flex items-center justify-center p-6 border-b border-jdme-border">
+                        <svg class="w-full h-full text-jdme-gray/20 group-hover:text-jdme-orange/35 transition-all duration-500" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="0.8">
+                            <rect x="20" y="20" width="30" height="40" />
+                            <rect x="50" y="30" width="30" height="30" />
+                            <line x1="5" y1="60" x2="95" y2="60" />
+                        </svg>
+                        <div class="absolute inset-0 bg-jdme-bg/85 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                            <span class="px-4 py-2 border border-jdme-orange text-jdme-orange font-mono text-xs font-bold">[ STUDY REPORT_자세히 보기 ]</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-[9px] font-mono text-jdme-orange uppercase tracking-widest block">SPACE PLAN / RETAIL</span>
+                            <h3 class="text-xl font-extrabold text-white mt-1 group-hover:text-jdme-orange transition-colors">망우동 가변 테라스 공작소 (Terrace Workshop)</h3>
+                            <p class="text-jdme-gray text-xs mt-3 leading-relaxed">좁은 골목길을 향해 전면 유리가 완전히 폴딩되어 열리는 주말 독립 기획 공방. 가로수와 계단 구조가 거리에 유연하게 관여합니다.</p>
+                        </div>
+                        <button onclick="openProjectModal('workshop')" class="text-xs font-mono text-jdme-orange hover:text-white font-bold flex items-center space-x-2 mt-6 justify-end">
+                            <span>[ DETAILS ]</span>
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Plotting Sequence Section -->
+    <section id="process" class="py-24 border-b border-jdme-border bg-jdme-card/10 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="text-center mb-16">
+                <span class="text-jdme-orange font-mono text-xs uppercase tracking-widest block mb-2">// 04_PROJECT WORKFLOW</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">공간 포트폴리오 계획 시퀀스</h2>
+                <div class="w-16 h-1 bg-jdme-orange mt-4 mx-auto"></div>
+            </div>
+
+            <!-- Steps Industrial Column Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 font-mono">
+                
+                <!-- Step 1 -->
+                <div class="bg-jdme-card border border-jdme-border p-6 rounded-sm relative group hover:border-jdme-orange transition-all duration-300">
+                    <div class="text-jdme-orange font-bold text-4xl mb-4">01</div>
+                    <span class="text-[10px] text-jdme-gray tracking-wider uppercase block mb-1">CONSPIRACY INCEPTION</span>
+                    <h3 class="text-white font-extrabold text-base mb-3">[ 기획: 의도의 접수 ]</h3>
+                    <p class="text-jdme-gray text-xs leading-relaxed font-sans">
+                        클라이언트나 도시 현장을 마주하고 고정관념 없는 시각으로 숨겨진 문제와 거부하기 힘든 디자인 모티브를 도출합니다.
+                    </p>
+                    <div class="absolute bottom-4 right-4 text-jdme-border font-bold text-4xl group-hover:text-jdme-orange/10 transition-colors duration-300 select-none">PLOT</div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-jdme-card border border-jdme-border p-6 rounded-sm relative group hover:border-jdme-orange transition-all duration-300">
+                    <div class="text-jdme-orange font-bold text-4xl mb-4">02</div>
+                    <span class="text-[10px] text-jdme-gray tracking-wider uppercase block mb-1">UNRULED SKETCH</span>
+                    <h3 class="text-white font-extrabold text-base mb-3">[ 설계: 평면과 모형화 ]</h3>
+                    <p class="text-jdme-gray text-xs leading-relaxed font-sans">
+                        일방향 설계안 대신 거친 물리적 목업과 평면도 속 경험적인 배치 가상도를 연달아 제작하며, 대안적 형태를 교차 실험합니다.
+                    </p>
+                    <div class="absolute bottom-4 right-4 text-jdme-border font-bold text-4xl group-hover:text-jdme-orange/10 transition-colors duration-300 select-none">PLAN</div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-jdme-card border border-jdme-border p-6 rounded-sm relative group hover:border-jdme-orange transition-all duration-300">
+                    <div class="text-jdme-orange font-bold text-4xl mb-4">03</div>
+                    <span class="text-[10px] text-jdme-gray tracking-wider uppercase block mb-1">RAW CONSTRUCTION</span>
+                    <h3 class="text-white font-extrabold text-base mb-3">[ 구축: 정교한 감리 ]</h3>
+                    <p class="text-jdme-gray text-xs leading-relaxed font-sans">
+                        콘크리트, 고재, 스틸 등 마감자재 자체의 성질이 흐트러지지 않도록 시공 현장에서 도면 디테일을 끝까지 실체화합니다.
+                    </p>
+                    <div class="absolute bottom-4 right-4 text-jdme-border font-bold text-4xl group-hover:text-jdme-orange/10 transition-colors duration-300 select-none">BUILD</div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-jdme-card border border-jdme-border p-6 rounded-sm relative group hover:border-jdme-orange transition-all duration-300">
+                    <div class="text-jdme-orange font-bold text-4xl mb-4">04</div>
+                    <span class="text-[10px] text-jdme-gray tracking-wider uppercase block mb-1">OPEN 담론</span>
+                    <h3 class="text-white font-extrabold text-base mb-3">[ 개방: 전시 및 기록 ]</h3>
+                    <p class="text-jdme-gray text-xs leading-relaxed font-sans">
+                        완공물을 타인에게 개방하여 감상을 기록하고, 공간 포럼이나 출판물 아카이빙을 통해 지속가능한 오아시스로 확장시킵니다.
+                    </p>
+                    <div class="absolute bottom-4 right-4 text-jdme-border font-bold text-4xl group-hover:text-jdme-orange/10 transition-colors duration-300 select-none">OPEN</div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact & Pitch Section -->
+    <section id="contact" class="py-24 border-b border-jdme-border bg-jdme-bg relative">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Details / Contact Info -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="text-jdme-orange font-mono text-xs uppercase tracking-widest block mb-2">// JOIN THE PORTFOLIO LAB</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">당신의 대지 위에<br>새로운 설계를 도모하세요</h2>
+                        <div class="w-16 h-1 bg-jdme-orange mt-4"></div>
+                    </div>
+                    <p class="text-jdme-gray text-xs sm:text-sm leading-relaxed max-w-sm">
+                        우리는 주거 기획, 인테리어 디자인, 상업 가변 공간 구조 설계뿐만 아니라 도시 리서치 연계 기획을 상시 접수합니다. 지극히 주관적이고 날카로운 구상을 환영합니다.
+                    </p>
+                    
+                    <div class="space-y-4 font-mono text-xs">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 border border-jdme-border flex items-center justify-center text-jdme-orange flex-shrink-0">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold uppercase tracking-wider">CREATIVE DOCK</h4>
+                                <p class="text-jdme-gray mt-1 font-sans">서울 성동구 광나루로4길 12 (도만사 협업공간)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 border border-jdme-border flex items-center justify-center text-jdme-orange flex-shrink-0">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold uppercase tracking-wider">PITCH MAIL</h4>
+                                <p class="text-jdme-gray mt-1">portfolio@architect.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 border border-jdme-border flex items-center justify-center text-jdme-orange flex-shrink-0">
+                                <i class="fa-solid fa-hashtag"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold uppercase tracking-wider">INSTAGRAM</h4>
+                                <p class="text-jdme-orange mt-1">@architect_portfolio</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Pitch Form (Saves to simulated local storage) -->
+                <div class="lg:col-span-7 bg-jdme-card border border-jdme-border p-8 rounded-sm relative">
+                    <h3 class="text-lg font-bold text-white mb-6 uppercase tracking-wider font-mono">[ 05_SUBMIT A PROJECT PLOT ]</h3>
+                    
+                    <form id="contact-form" class="space-y-6 text-xs">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-jdme-gray font-mono uppercase tracking-wider mb-2">제안인/의뢰인 명칭 *</label>
+                                <input type="text" id="form-name" required class="w-full bg-jdme-bg border border-jdme-border px-4 py-3 rounded-sm text-white focus:outline-none focus:border-jdme-orange transition-colors font-mono" placeholder="성함 또는 그룹명">
+                            </div>
+                            <div>
+                                <label class="block text-jdme-gray font-mono uppercase tracking-wider mb-2">연락 이메일 주소 *</label>
+                                <input type="email" id="form-email" required class="w-full bg-jdme-bg border border-jdme-border px-4 py-3 rounded-sm text-white focus:outline-none focus:border-jdme-orange transition-colors font-mono" placeholder="client@mail.com">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-jdme-gray font-mono uppercase tracking-wider mb-2">의뢰 분류</label>
+                                <select id="form-type" class="w-full bg-jdme-bg border border-jdme-border px-4 py-3 rounded-sm text-white focus:outline-none focus:border-jdme-orange transition-colors font-sans">
+                                    <option value="exhibition">전시 및 리서치 기획 (Exhibition)</option>
+                                    <option value="residential">주거지 및 소셜 공작소 (Residential)</option>
+                                    <option value="commercial">카페 및 가변적 상업 공간 (Commercial)</option>
+                                    <option value="archkit">굿즈 협업 및 간행물 문의 (Goods)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-jdme-gray font-mono uppercase tracking-wider mb-2">대지 위치 또는 예산 규모</label>
+                                <input type="text" id="form-size" class="w-full bg-jdme-bg border border-jdme-border px-4 py-3 rounded-sm text-white focus:outline-none focus:border-jdme-orange transition-colors font-mono" placeholder="예: 서울 성동구 / 약 30평 규모">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-jdme-gray font-mono uppercase tracking-wider mb-2">설계 세부 내용 및 전위적 구상설명</label>
+                            <textarea id="form-message" rows="5" required class="w-full bg-jdme-bg border border-jdme-border px-4 py-3 rounded-sm text-white focus:outline-none focus:border-jdme-orange transition-colors font-sans" placeholder="어떤 공간 철학을 평면도 위에 올리고 싶으신지 상세히 기술해 주세요."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-jdme-orange hover:bg-white text-jdme-bg font-extrabold font-mono uppercase tracking-widest transition-all duration-300 rounded-sm">
+                            [ TRANSMIT PORTFOLIO DATA // 발송 ]
+                        </button>
+                    </form>
+
+                    <!-- Success Message Box Overlaid -->
+                    <div id="success-toast" class="hidden absolute inset-0 bg-jdme-bg/95 flex flex-col items-center justify-center p-8 rounded-sm text-center space-y-4 border border-jdme-orange">
+                        <div class="w-14 h-14 bg-jdme-orange/20 border border-jdme-orange rounded-full flex items-center justify-center text-jdme-orange text-2xl">
+                            <i class="fa-solid fa-satellite-dish animate-pulse"></i>
+                        </div>
+                        <h4 class="text-xl font-extrabold text-white font-mono">[ PLOT RECEIVED SUCCESS ]</h4>
+                        <p class="text-jdme-gray text-xs max-w-sm leading-relaxed">
+                            성공적으로 프로젝트 문의 및 기획안이 접수되었습니다. 담당자가 기재 정보를 검독한 후 기재해주신 연락처로 조속히 회신하겠습니다.
+                        </p>
+                        <button onclick="resetContactForm()" class="px-6 py-2 border border-jdme-orange text-jdme-orange hover:bg-jdme-orange hover:text-jdme-bg font-mono text-xs font-bold rounded-sm transition-all duration-200">
+                            [ ACKNOWLEDGE / 확인 ]
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer Section with Industrial Look -->
+    <footer class="bg-jdme-bg border-t border-jdme-border py-16 text-jdme-gray relative">
+        <div class="absolute top-[-9px] left-4 text-jdme-orange font-mono select-none">+</div>
+        <div class="absolute top-[-9px] right-4 text-jdme-orange font-mono select-none">+</div>
+
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 text-xs">
+            
+            <div class="md:col-span-4 space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-jdme-orange text-jdme-bg flex items-center justify-center font-bold text-base">
+                        포
+                    </div>
+                    <div>
+                        <span class="font-extrabold tracking-tight text-white block">포트폴리오 <span class="text-jdme-orange">| PORTFOLIO</span></span>
+                        <span class="text-[9px] text-jdme-gray uppercase tracking-[0.2em] block font-mono">Architectural Studio</span>
+                    </div>
+                </div>
+                <p class="leading-relaxed max-w-sm">
+                    우리는 정형화된 공간의 틀에 도전하며, 인간 감정과 동선을 정밀 조준하는 구조적 대안을 탐색합니다.
+                </p>
+            </div>
+
+            <div class="md:col-span-4 space-y-4 font-mono">
+                <h4 class="text-white text-xs font-extrabold tracking-widest uppercase">// ARCHIVE MAP</h4>
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="#about" class="hover:text-jdme-orange transition-colors">01_설계 태도</a>
+                    <a href="#blueprint" class="hover:text-jdme-orange transition-colors">02_평면 감정실험</a>
+                    <a href="#portfolio" class="hover:text-jdme-orange transition-colors">03_완공 대표작</a>
+                    <a href="#process" class="hover:text-jdme-orange transition-colors">04_기획 과정</a>
+                </div>
+            </div>
+
+            <div class="md:col-span-4 space-y-4">
+                <h4 class="text-white text-xs font-extrabold tracking-widest uppercase font-mono">// CO-CHANNELS</h4>
+                <div class="flex space-x-3">
+                    <a href="https://instagram.com/architect_portfolio" target="_blank" class="w-9 h-9 bg-jdme-card hover:bg-jdme-orange hover:text-jdme-bg border border-jdme-border flex items-center justify-center rounded-sm transition-all duration-300" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram text-base"></i>
+                    </a>
+                    <a href="#" class="w-9 h-9 bg-jdme-card hover:bg-jdme-orange hover:text-jdme-bg border border-jdme-border flex items-center justify-center rounded-sm transition-all duration-300" aria-label="Github Archive">
+                        <i class="fa-brands fa-github text-base"></i>
+                    </a>
+                </div>
+                <p class="text-[10px] text-jdme-gray leading-relaxed font-mono">
+                    본 채널과 메이킹 아카이브를 통해 포트폴리오 에디션 작업 노트를 상시 공유하고 있습니다.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 border-t border-jdme-border mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center text-[10px] font-mono space-y-4 sm:space-y-0">
+            <p>© 2026 PORTFOLIO ARCHITECTURAL CO-PLANNING GROUP. ALL RIGHTS RESERVED.</p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-white transition-colors">개인정보보호 및 밀모 조약</a>
+                <a href="#" class="hover:text-white transition-colors">이용 약관</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Detailed Project Study Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 bg-jdme-bg/95 backdrop-blur-md hidden items-center justify-center p-4 font-sans">
+        <div class="bg-jdme-card border-2 border-jdme-orange w-full max-w-2xl rounded-sm max-h-[90vh] overflow-y-auto flex flex-col relative">
+            
+            <!-- Corner Plus markers -->
+            <div class="absolute top-2 left-2 text-jdme-orange/30 font-mono text-xs select-none">+</div>
+            <div class="absolute top-2 right-2 text-jdme-orange/30 font-mono text-xs select-none">+</div>
+
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center p-6 border-b border-jdme-border sticky top-0 bg-jdme-card z-10">
+                <div>
+                    <span id="modal-category" class="text-[9px] text-jdme-orange uppercase tracking-widest font-mono font-bold block">CATEGORY CODE // REPORT</span>
+                    <h3 id="modal-title" class="text-xl font-extrabold text-white">PROJECT TITLE</h3>
+                </div>
+                <button onclick="closeProjectModal()" class="text-jdme-light hover:text-jdme-orange text-2xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 space-y-6">
+                <!-- Modal Diagram Container -->
+                <div class="bg-jdme-bg border border-jdme-border p-6 flex items-center justify-center aspect-video relative overflow-hidden">
+                    <div id="modal-diagram-container" class="w-full h-full text-jdme-orange/40">
+                        <!-- Custom Vector will be injected -->
+                    </div>
+                </div>
+
+                <!-- Technical Specs List in Draft Format -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-jdme-bg p-4 border border-jdme-border rounded-sm text-[10px] font-mono">
+                    <div>
+                        <span class="text-jdme-gray block uppercase mb-1">LOCATION / 위치</span>
+                        <span id="spec-location" class="text-white font-bold">서울 성수동 도만사</span>
+                    </div>
+                    <div>
+                        <span class="text-jdme-gray block uppercase mb-1">VOLUME / 규모</span>
+                        <span id="spec-area" class="text-white font-bold">연면적 약 85m²</span>
+                    </div>
+                    <div>
+                        <span class="text-jdme-gray block uppercase mb-1">MATERIALS / 자재</span>
+                        <span id="spec-structure" class="text-white font-bold">가공 없는 합판, 노출벽체</span>
+                    </div>
+                    <div>
+                        <span class="text-jdme-gray block uppercase mb-1">EXHIBITION / 기획</span>
+                        <span id="spec-material" class="text-jdme-orange font-bold">포트폴리오 설계팀 단독</span>
+                    </div>
+                </div>
+
+                <!-- Narrative Text -->
+                <div class="space-y-3">
+                    <h4 class="text-sm text-white font-bold border-b border-jdme-border pb-2 font-mono uppercase">// PLOT DESIGN MANIFESTO</h4>
+                    <p id="modal-desc" class="text-jdme-gray text-xs leading-relaxed">
+                        상세 기획 및 설치 미술 보고서 세부내용입니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-6 border-t border-jdme-border sticky bottom-0 bg-jdme-card z-10 flex justify-end">
+                <button onclick="closeProjectModal()" class="px-6 py-3 bg-jdme-orange text-jdme-bg font-mono font-bold text-xs uppercase hover:bg-white hover:text-jdme-bg transition-colors duration-200">
+                    [ CLOSE WINDOW_닫기 ]
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Scripts for Interactivity -->
+    <script>
+        // DOM Elements
+        const navbar = document.getElementById('navbar');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileCloseBtn = document.getElementById('mobile-close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        const portfolioFilters = document.querySelectorAll('.portfolio-filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        const blueprintSvg = document.getElementById('blueprint-svg');
+        const contactForm = document.getElementById('contact-form');
+        const successToast = document.getElementById('success-toast');
+
+        // Scroll Threshold Styling
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-jdme-bg', 'h-16', 'shadow-md shadow-black/40');
+                navbar.classList.remove('h-20');
+            } else {
+                navbar.classList.add('bg-jdme-bg/90', 'h-20');
+                navbar.classList.remove('h-16', 'shadow-md shadow-black/40');
+            }
+        });
+
+        // Mobile Menu Drawer Controls
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+        mobileCloseBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+
+        // Emotional Blueprint Area Data List
+        const roomData = {
+            myroom: {
+                tag: "EXPERIMENT 01 // MY ROOM [ANGER ZONE]",
+                title: "지진이 일어나는 나의 분노 방",
+                desc: "싸우고 집에 돌아온 밤, 내 좁은 방의 양측 벽면들은 나보다 먼저 화를 낸다. 잔뜩 오므라들다가 다시 눅눅하게 굳어버린다. 밀실형 평면에서 일어나는 일그러진 인간 감정과 구조 사이의 피드백을 실체화합니다.",
+                area: "HUMIDITY 80% / REBELLION",
+                material: "오므라드는 한지, 눅눅한 밀도"
+            },
+            bench: {
+                tag: "EXPERIMENT 02 // BENCH [CAT'S SIGHT]",
+                title: "은행나무 아래 고양이의 심리선",
+                desc: "학교 앞 두 은행나무 사이에 설치된 벤치. 많은 행인의 발자국을 부담스러워하는 고양이가 올라가지 못한 채 벤치 기저에서 미세하게 주시하는 긴장 영역을 기하학적으로 분배해 낸 야외 평면도입니다.",
+                area: "DISTANCE 2.5m / CAUTION",
+                material: "아기자기한 백자갈, 벤치 고재"
+            },
+            glassdoor: {
+                tag: "EXPERIMENT 03 // GLASS DOOR [NO ESCAPE]",
+                title: "출구 없는 양방향 유리문",
+                desc: "양방향으로 자유롭게 열리는 거대한 유리문. 문은 언제든 열리지만 주체적인 인간은 실질적으로 어디로도 빠져나갈 수 없다는 심미적 막막함을 평면 회전 반경 원형 궤도로 표현하여 고발하는 설치 평면입니다.",
+                area: "ANGLE 180° / CONFUSION",
+                material: "이중 강화 복합 유리, 아연 새시"
+            },
+            common: {
+                tag: "EXPERIMENT 04 // COMMON [SOCIAL SPACE]",
+                title: "다섯 발자국이지만 먼 마음의 간극",
+                desc: "고개만 돌리면 언제든 소통이 가능한 탁 트인 공유 주택 오피스 센터. 공간 구성상 거리는 다섯 발자국이지만, 오히려 수평적으로 강요된 소셜 관계가 인간 마음에 유발하는 시선의 거리감을 표현했습니다.",
+                area: "STEPS 5-PACES / ALIENATION",
+                material: "무가공 노출형 시멘트, 철강 격자"
+            }
+        };
+
+        // Assign Blueprint Interaction Events
+        const roomElements = blueprintSvg.querySelectorAll('[data-room]');
+        roomElements.forEach(elem => {
+            const updateRoomView = () => {
+                const rKey = elem.getAttribute('data-room');
+                const data = roomData[rKey];
+                if (data) {
+                    // Reset all rects opacity
+                    roomElements.forEach(e => {
+                        const innerRect = e.querySelector('rect');
+                        if (innerRect) innerRect.style.fill = 'rgba(255, 92, 0, 0.02)';
+                    });
+                    // Highlight selected area rect
+                    const rect = elem.querySelector('rect');
+                    if (rect) rect.style.fill = 'rgba(255, 92, 0, 0.18)';
+
+                    // Update detail texts
+                    document.getElementById('room-tag').textContent = data.tag;
+                    document.getElementById('room-title').textContent = data.title;
+                    document.getElementById('room-desc').textContent = data.desc;
+                    document.getElementById('room-spec-area').textContent = data.area;
+                    document.getElementById('room-spec-material').textContent = data.material;
+                }
+            };
+            elem.addEventListener('mouseenter', updateRoomView);
+            elem.addEventListener('click', updateRoomView);
+        });
+
+        // Portfolio Category Filter Logics
+        portfolioFilters.forEach(button => {
+            button.addEventListener('click', () => {
+                portfolioFilters.forEach(btn => {
+                    btn.className = "portfolio-filter-btn px-4 py-2 border border-jdme-border text-jdme-gray hover:text-jdme-orange hover:border-jdme-orange transition-all duration-200";
+                });
+                button.className = "portfolio-filter-btn px-4 py-2 bg-jdme-orange text-jdme-bg font-bold transition-all duration-200";
+
+                const category = button.getAttribute('data-filter');
+                portfolioItems.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Custom Detailed Modal Project Data List
+        const projectDetails = {
+            zip: {
+                category: "EXHIBITION CODE // CO-2024",
+                title: "도시형 다층 주거 실험 전시",
+                location: "서울 성수동 도만사 (DOMANSA)",
+                area: "연면적 약 85m² 지상 1층",
+                structure: "가공 없는 자작나무 합판, 철 프레임 지향",
+                material: "흑백 인쇄 패널, 자연 궤적 빔 스크린",
+                desc: "우리가 발 디디고 숨 쉬며 살아가는 다채롭고 주관적인 도시 공간들의 경험들을 흑백 인쇄 패널과 대지 궤적 가이드를 통해 아카이빙한 소셜 건축 기획입니다. 학생들의 가공 없는 독창적인 시야로 주거지 틈새의 질감을 날카롭게 박제하여, 일반 관람객 1,200명 이상의 적극적인 참여와 비평 담론을 성공적으로 유도했습니다.",
+                svg: `<svg class="w-full h-full text-jdme-orange/40" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="0.7">
+                        <polygon points="10,50 10,20 50,10 90,20 90,50" stroke="#FF5C00" stroke-width="1" />
+                        <rect x="35" y="30" width="30" height="20" stroke-dasharray="2 2" />
+                        <circle cx="50" cy="10" r="3" fill="#FF5C00"/>
+                        <line x1="50" y1="10" x2="50" y2="50" />
+                      </svg>`
+            },
+            deck: {
+                category: "SPACE PLAN CODE // SP-2025",
+                title: "대청 소셜 공작소 (The Common Deck)",
+                location: "서울시 중랑구 면목동",
+                area: "연면적 68m² (가변 거실 개방형)",
+                structure: "목조 조립식 트러스형 슬라이딩 보드",
+                material: "국산 참나무 고재, 친환경 수성 오일, 한지식 폴딩",
+                desc: "주변 한옥들의 마당과 평상에서 아이디어를 빌려와 구축한 인테리어 설계입니다. 거실 전면을 무가공 원목 참나무 대청마루 형식으로 구성하고, 측면을 밀고 당겨서 대형 강연판이나 도서 선반으로 완전 변형할 수 있는 하이브리드 가변 공간입니다. 내부인들이 편하게 뒹굴며 소통할 수 있는 공동의 플랫폼으로 활용되고 있습니다.",
+                svg: `<svg class="w-full h-full text-jdme-orange/40" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="0.7">
+                        <rect x="20" y="20" width="60" height="30" stroke="#FF5C00" />
+                        <line x1="20" y1="35" x2="80" y2="35" stroke-dasharray="2 1" />
+                        <line x1="40" y1="20" x2="40" y2="50" />
+                        <line x1="60" y1="20" x2="60" y2="50" />
+                      </svg>`
+            },
+            archkit: {
+                category: "ARCH-KIT // ACC-2025",
+                title: "Arch-Kit 2025 데스크테리어 에디션",
+                location: "디자인 연구실 제작",
+                area: "카펜터 펜슬, 스틸 문진, 도록 패키지",
+                structure: "밀링 가공 황동, 고품질 종이 인쇄",
+                material: "산화 아연 도금 스틸, 가공된 흑단목",
+                desc: "설계를 시작하는 모든 청년 건축학도 및 공간 관심자들의 창의적인 아이디어를 응원하기 위해 설계 스튜디오가 기획한 문구 에디션입니다. 연필이 굴러가지 않는 납작한 목공 카펜터 펜슬과 두꺼운 기획서를 누르는 헤비 철골 문진, 축척을 정밀 측정할 수 있는 서스 모양 키링으로 구성되어 소장 가치를 극대화했습니다.",
+                svg: `<svg class="w-full h-full text-jdme-orange/40" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="0.7">
+                        <rect x="15" y="25" width="70" height="10" stroke="#FF5C00"/>
+                        <circle cx="50" cy="30" r="3" fill="#FF5C00" />
+                        <path d="M 20,40 L 80,40 M 20,45 L 80,45" stroke-dasharray="1 2"/>
+                      </svg>`
+            },
+            pyeonham: {
+                category: "EXHIBITION CODE // CO-2026",
+                title: "평면도 속 \"편함\" 전시 보고서",
+                location: "서울 성수동 도만사 (DOMANSA)",
+                area: "가구 매핑 배치 연면적 약 90m²",
+                structure: "곡면 트러스 패널식 설치 구조",
+                material: "이중 유리 새시, 완충용 압축 스펀지, 가변 벽판",
+                desc: "도면이 규정하는 '편함'의 기준에 의문을 품고 기획된 실험전입니다. 일그러진 방 모양, 겉은 딱딱해 보이나 앉으면 쑥 들어가는 검은색 방석 설치물 등을 통해 우리가 거주하는 공간의 이중성을 폭로합니다. 실제 사용자가 가구를 직접 옮겨보며 본인만의 편안한 공간 배치를 남겨 보존하는 아카이빙 전시입니다.",
+                svg: `<svg class="w-full h-full text-jdme-orange/40" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="0.7">
+                        <path d="M 10,50 L 30,15 L 70,15 L 90,50 Z" stroke="#FF5C00" stroke-width="1" />
+                        <line x1="30" y1="15" x2="30" y2="50" stroke-dasharray="1 1"/>
+                        <line x1="70" y1="15" x2="70" y2="50" stroke-dasharray="1 1"/>
+                      </svg>`
+            },
+            workshop: {
+                category: "SPACE PLAN CODE // SP-2026",
+                title: "망우동 가변 테라스 공작소",
+                location: "서울시 중랑구 망우동 골목",
+                area: "지상 1층 가변 면적 약 35m²",
+                structure: "외부 전면 폴딩 도어 및 우드 가변 벤치",
+                material: "산화 가공 열처리 낙엽송, 무광 스테인리스 스틸",
+                desc: "골목길 행인들과 고양이, 주변 고목나무의 그늘을 거부감 없이 받아들이도록 주말마다 전면이 가로막힘 없이 통풍되도록 오픈되는 골목길 가변 제작실입니다. 내부 테이블은 도르래 철골 구조를 채택하여 필요 시 천장으로 매립하여 야외 골목 공연이나 마을 포럼이 수월하게 벌어지는 입체적인 플랫폼입니다.",
+                svg: `<svg class="w-full h-full text-jdme-orange/40" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="0.7">
+                        <rect x="25" y="15" width="50" height="35" stroke="#FF5C00" />
+                        <path d="M 25,15 L 10,35 L 25,50" stroke="#FF5C00" stroke-dasharray="2 1"/>
+                        <circle cx="50" cy="32" r="5" fill="#FF5C00" />
+                      </svg>`
+            }
+        };
+
+        // Open Modal Controls
+        function openProjectModal(key) {
+            const data = projectDetails[key];
+            if (data) {
+                document.getElementById('modal-category').textContent = data.category;
+                document.getElementById('modal-title').textContent = data.title;
+                document.getElementById('spec-location').textContent = data.location;
+                document.getElementById('spec-area').textContent = data.area;
+                document.getElementById('spec-structure').textContent = data.structure;
+                document.getElementById('spec-material').textContent = data.material;
+                document.getElementById('modal-desc').textContent = data.desc;
+                document.getElementById('modal-diagram-container').innerHTML = data.svg;
+
+                // Show modal overlay
+                const modal = document.getElementById('project-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden'; // Lock scrolling
+            }
+        }
+
+        // Close Modal Controls
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = ''; // Unlock scrolling
+        }
+
+        // Contact Form Lead Saving Logic
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const leadData = {
+                name: document.getElementById('form-name').value,
+                email: document.getElementById('form-email').value,
+                type: document.getElementById('form-type').value,
+                size: document.getElementById('form-size').value,
+                message: document.getElementById('form-message').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Store to localstorage for simulation
+            const storedLeads = JSON.parse(localStorage.getItem('jdme_leads') || '[]');
+            storedLeads.push(leadData);
+            localStorage.setItem('jdme_leads', JSON.stringify(storedLeads));
+
+            // View Toast
+            successToast.classList.remove('hidden');
+        });
+
+        // Reset Toast Form View
+        function resetContactForm() {
+            contactForm.reset();
+            successToast.classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html>
